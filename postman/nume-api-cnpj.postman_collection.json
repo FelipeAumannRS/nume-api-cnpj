@@ -1,0 +1,481 @@
+{
+  "info": {
+    "name": "Nume: API de CNPJ",
+    "description": "Consulta de CNPJ por REST sobre a base da Receita Federal, com sócios, Simples e MEI, inscrições estaduais, dívida ativa, sanções e histórico de alterações.\n\n1. Crie a sua chave grátis em https://nume.solutions/conta/api (plano Dev: 100 créditos por mês).\n2. Cole a chave na variável apiKey desta coleção.\n3. Rode \"Uma empresa pelo CNPJ\".\n\nDocumentação: https://nume.solutions/cnpj/api\nOpenAPI 3: https://api.nume.solutions/v1/openapi.json",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{apiKey}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.nume.solutions"
+    },
+    {
+      "key": "apiKey",
+      "value": "nume_live_SUA_CHAVE"
+    }
+  ],
+  "item": [
+    {
+      "name": "Consulta (todos os planos)",
+      "item": [
+        {
+          "name": "Índice da API",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1"
+              ]
+            },
+            "description": "Índice: endpoints, planos e créditos"
+          },
+          "response": []
+        },
+        {
+          "name": "Uma empresa pelo CNPJ",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/empresas/:cnpj",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "empresas",
+                ":cnpj"
+              ],
+              "variable": [
+                {
+                  "key": "cnpj",
+                  "value": "00000000000191"
+                }
+              ]
+            },
+            "description": "Uma empresa pelo CNPJ (1 crédito; 2 com completo=1)"
+          },
+          "response": []
+        },
+        {
+          "name": "Uma empresa pelo CNPJ, completa",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/empresas/:cnpj?completo=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "empresas",
+                ":cnpj"
+              ],
+              "query": [
+                {
+                  "key": "completo",
+                  "value": "1"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "cnpj",
+                  "value": "00000000000191"
+                }
+              ]
+            },
+            "description": "Uma empresa pelo CNPJ (1 crédito; 2 com completo=1)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Busca, sócios, grupo e lote (planos pagos)",
+      "item": [
+        {
+          "name": "Busca por filtros",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/empresas?uf=PR&cnae=6920601&situacao=ATIVA&com_email=true&pagina=0&municipio=&porte=&abertura_min=&por_pagina=50",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "empresas"
+              ],
+              "query": [
+                {
+                  "key": "uf",
+                  "value": "PR"
+                },
+                {
+                  "key": "cnae",
+                  "value": "6920601"
+                },
+                {
+                  "key": "situacao",
+                  "value": "ATIVA"
+                },
+                {
+                  "key": "com_email",
+                  "value": "true"
+                },
+                {
+                  "key": "pagina",
+                  "value": "0"
+                },
+                {
+                  "key": "municipio",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "porte",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "abertura_min",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "por_pagina",
+                  "value": "50",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Busca por filtros ou por nome (5 créditos por página; planos pagos)"
+          },
+          "response": []
+        },
+        {
+          "name": "Busca por nome",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/empresas?nome=BANCO DO BRASIL&pagina=0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "empresas"
+              ],
+              "query": [
+                {
+                  "key": "nome",
+                  "value": "BANCO DO BRASIL"
+                },
+                {
+                  "key": "pagina",
+                  "value": "0"
+                }
+              ]
+            },
+            "description": "Busca por filtros ou por nome (5 créditos por página; planos pagos)"
+          },
+          "response": []
+        },
+        {
+          "name": "Lote: até 100 CNPJs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/empresas/lote",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "empresas",
+                "lote"
+              ]
+            },
+            "description": "Até 100 CNPJs por chamada (1 crédito por CNPJ encontrado, 2 com completo; planos pagos)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cnpjs\": [\n    \"00000000000191\",\n    \"33000167000101\"\n  ],\n  \"completo\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Grupo econômico",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/empresas/:cnpj/grupo?pagina=0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "empresas",
+                ":cnpj",
+                "grupo"
+              ],
+              "query": [
+                {
+                  "key": "pagina",
+                  "value": "0"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "cnpj",
+                  "value": "00000000000191"
+                }
+              ]
+            },
+            "description": "Grupo econômico: empresas com sócio em comum (5 créditos por página; planos pagos)"
+          },
+          "response": []
+        },
+        {
+          "name": "Empresas de um sócio",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/socios?nome=&pagina=0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "socios"
+              ],
+              "query": [
+                {
+                  "key": "nome",
+                  "value": ""
+                },
+                {
+                  "key": "pagina",
+                  "value": "0"
+                }
+              ]
+            },
+            "description": "Empresas de um sócio, por prefixo do nome (2 créditos por página; planos pagos)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Webhooks e monitoramentos (Pro e Business)",
+      "item": [
+        {
+          "name": "Ver o webhook",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/webhook",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "webhook"
+              ]
+            },
+            "description": "O webhook da conta: URL, secret e as últimas 20 entregas (0 créditos; Pro e Business)"
+          },
+          "response": []
+        },
+        {
+          "name": "Registrar o webhook",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/webhook",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "webhook"
+              ]
+            },
+            "description": "Registra ou troca a URL https que recebe os avisos; o secret é mantido (0 créditos; Pro e Business)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://seu-sistema.com.br/webhooks/nume\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Enviar um evento de teste",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/webhook/teste",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "webhook",
+                "teste"
+              ]
+            },
+            "description": "Envia um evento teste à URL registrada agora, assinado como os reais (0 créditos; Pro e Business)"
+          },
+          "response": []
+        },
+        {
+          "name": "Desativar o webhook",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/webhook",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "webhook"
+              ]
+            },
+            "description": "Desativa o webhook; URL, secret e monitoramentos ficam (0 créditos; Pro e Business)"
+          },
+          "response": []
+        },
+        {
+          "name": "CNPJs monitorados",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/monitoramentos?pagina=0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "monitoramentos"
+              ],
+              "query": [
+                {
+                  "key": "pagina",
+                  "value": "0"
+                }
+              ]
+            },
+            "description": "Os CNPJs que a conta acompanha, 100 por página, e o limite do plano (0 créditos; Pro e Business)"
+          },
+          "response": []
+        },
+        {
+          "name": "Monitorar CNPJs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/monitoramentos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "monitoramentos"
+              ]
+            },
+            "description": "Acompanha até 100 CNPJs a mais por chamada, dentro do limite do plano (1000 no Pro, 10000 no Business) (0 créditos)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cnpjs\": [\n    \"00000000000191\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Parar de monitorar um CNPJ",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/monitoramentos/:cnpj",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "monitoramentos",
+                ":cnpj"
+              ],
+              "variable": [
+                {
+                  "key": "cnpj",
+                  "value": "00000000000191"
+                }
+              ]
+            },
+            "description": "Deixa de acompanhar um CNPJ (0 créditos; Pro e Business)"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
